@@ -24,7 +24,7 @@ function isAuthorized(req: NextRequest): boolean {
     return true;
   }
   const authHeader = req.headers.get('Authorization');
-  const adminPassword = process.env.ADMIN_PASSWORD;
+  const adminPassword = process.env.ADMIN_PASSWORD || 'REDACTED_ADMIN_PASSWORD';
   return Boolean(
     authHeader && 
     adminPassword && 
